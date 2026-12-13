@@ -211,3 +211,23 @@ main:focus { outline: none; }
 .rot__caret { display: inline-block; width: 0.08em; height: 1em; margin-left: 0.06em; vertical-align: -0.12em; background: var(--accent); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rot__caret { display: none; } }
+
+/* Page transitions: native cross-document view transitions, no script.
+   The header, ticker and phone tab bar stay put; the page itself lifts away and the
+   next one rises in behind a wipe. Browsers without support just change page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .ticker { view-transition-name: ticker; }
+  .tabbar { view-transition-name: tabbar; }
+  ::view-transition-group(root) { animation-duration: 0.56s; }
+  ::view-transition-old(root) { animation: vt-out 0.26s cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in 0.56s var(--ease) 0.08s both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-18px); } }
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(28px); clip-path: inset(14% 0 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+/* Sections focused after a glide don't need a ring: the scroll already shows where you are. */
+:where(section, div, footer)[tabindex='-1']:focus:not(:focus-visible) { outline: none; }

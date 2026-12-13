@@ -7,6 +7,7 @@ import Ticker from '../components/Ticker.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
+import Boot from '../components/Boot.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { site } from '../data/site';
 import archivoWoff from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
@@ -40,7 +41,18 @@ const person = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        // First visit in this browser session gets the block loader (see Boot.astro).
+        try {
+          if (!sessionStorage.getItem('na-booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('is-booting');
+          // Arriving from a "/#section" link on another page: glide there instead of jumping (see motion.ts).
+          if (sessionStorage.getItem('na-glide') && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={archivoWoff} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={hankenWoff} as="font" type="font/woff2" crossorigin />
@@ -63,6 +75,7 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body data-reading={progress ? 'on' : 'off'}>
+    <Boot />
     <a class="skip-link" href="#main">Skip to content</a>
     <Ticker />
     <Header />

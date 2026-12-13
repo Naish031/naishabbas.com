@@ -1,6 +1,14 @@
 // Site motion. Everything here is decoration: the page reads the same without it,
 // and people who ask for reduced motion get the finished state straight away.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+// While the first-visit loader is up (Boot.astro), hold the entrance animations
+// so they play as it lifts instead of behind it.
+const whenReady = (fn: () => void) => {
+  if (root.classList.contains('is-booting')) document.addEventListener('na:booted', fn, { once: true });
+  else fn();
+};
 
 // 1. Reveal on scroll, with a stagger for lists marked [data-stagger].
 document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((list) => {
@@ -18,7 +26,7 @@ if (!reduce && 'IntersectionObserver' in window) {
       io.unobserve(el);
     }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  reveal.forEach((el) => io.observe(el));
+  whenReady(() => reveal.forEach((el) => io.observe(el)));
 } else {
   reveal.forEach((el) => el.classList.add('is-in'));
 }
@@ -50,7 +58,7 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
     }
   };
   walk(el);
-  requestAnimationFrame(() => el.classList.add('is-split'));
+  whenReady(() => requestAnimationFrame(() => el.classList.add('is-split')));
 });
 
 // 3. Numbers count up when they come into view: <strong data-count="800" data-suffix="+">800+</strong>
@@ -131,3 +139,63 @@ const onScroll = () => {
 };
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
+
+// 8. In-page links glide to their section on an eased curve, stopping clear of the
+// sticky header, then move focus there so keyboard and screen reader users follow.
+// A wheel or touch during the glide hands control straight back to the visitor.
+const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const glideTo = (target: HTMLElement) => {
+  const offset = (header?.offsetHeight ?? 0) + 20;
+  const start = window.scrollY;
+  const end = Math.max(0, target.getBoundingClientRect().top + start - offset);
+  const dist = end - start;
+  const land = () => {
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  };
+  if (reduce || Math.abs(dist) < 4) { window.scrollTo(0, end); land(); return; }
+  const dur = Math.min(1200, Math.max(500, Math.abs(dist) * 0.5));
+  const t0 = performance.now();
+  let stop = false;
+  const cancel = () => (stop = true);
+  window.addEventListener('wheel', cancel, { once: true, passive: true });
+  window.addEventListener('touchstart', cancel, { once: true, passive: true });
+  root.style.scrollBehavior = 'auto';
+  const step = (t: number) => {
+    const p = Math.min(1, (t - t0) / dur);
+    if (stop) { root.style.scrollBehavior = ''; return; }
+    window.scrollTo(0, start + dist * easeInOut(p));
+    if (p < 1) requestAnimationFrame(step);
+    else { root.style.scrollBehavior = ''; window.removeEventListener('wheel', cancel); window.removeEventListener('touchstart', cancel); land(); }
+  };
+  requestAnimationFrame(step);
+};
+
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!link || link.target === '_blank' || link.classList.contains('skip-link')) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || !url.hash || url.hash === '#') return;
+  const id = decodeURIComponent(url.hash.slice(1));
+  if (url.pathname === location.pathname) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    history.pushState(null, '', url.hash);
+    glideTo(target);
+  } else {
+    // Another page's section: let the page change happen, then glide on arrival.
+    try { sessionStorage.setItem('na-glide', id); } catch {}
+  }
+});
+
+let pending: string | null = null;
+try { pending = sessionStorage.getItem('na-glide'); sessionStorage.removeItem('na-glide'); } catch {}
+const pendingTarget = pending ? document.getElementById(pending) : null;
+if (pending && pendingTarget) {
+  whenReady(() => setTimeout(() => {
+    history.replaceState(null, '', `#${pending}`);
+    glideTo(pendingTarget);
+  }, 380));
+}
