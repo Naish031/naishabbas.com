@@ -17,9 +17,10 @@ interface Props {
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  progress?: boolean;
 }
 
-const { title, description = site.description, image = '/og.png', type = 'website' } = Astro.props;
+const { title, description = site.description, image = '/og.png', type = 'website', progress = false } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -62,7 +63,7 @@ const person = {
 
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
-  <body>
+  <body data-reading={progress ? 'on' : 'off'}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Ticker />
     <Header />
@@ -71,18 +72,7 @@ const person = {
       <slot />
     </main>
     <Footer />
-    <script>
-      // Gentle reveal on scroll. Content is visible without JavaScript and for reduced motion.
-      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        items.forEach((el) => io.observe(el));
-      } else {
-        items.forEach((el) => el.classList.add('is-in'));
-      }
-    </script>
+    <script>import '../scripts/motion.ts';</script>
     <SpeedInsights />
   </body>
 </html>

@@ -4,35 +4,49 @@ order: 6
 sku: NA-06
 code: JRB
 tag: EcomExperts
-summary: A theme rebuild, and a cart bug nobody could solve for 14 days. I cracked it.
-role: Theme developer
+summary: I moved a well-known US beauty brand's store onto our agency's Base theme, then cracked a cart bug nobody could solve for 14 days.
+role: Lead developer on the theme migration
 dates: Apr–Dec 2026
 builtWith: [Shopify, Liquid, JavaScript]
 results:
-  - { label: Cart bug, value: Fixed after 14 days, hi: true }
-  - { label: Cart re-posts found, value: 4–5 a second }
+  - { label: Store, value: Migrated to Base, hi: true }
   - { label: Commits, value: '160' }
-cover: ../../assets/work/jones-road-beauty.png
-coverAlt: "A cart icon firing repeated cart updates beside a counter reading 14 days stuck, stamped Found it."
+  - { label: Cart bug, value: Fixed after 14 days }
+cover: ../../assets/work/jrb/home-d.png
+coverAlt: "The Jones Road home page with a holiday gift tin and the line Exclusive Gifts, On Us."
+links:
+  - { label: Visit the live store, href: 'https://jonesroadbeauty.com' }
+gallery:
+  - { src: ../../assets/work/jrb/home-d.png, url: jonesroadbeauty.com, alt: "Jones Road home page with a gift tin, the headline Exclusive Gifts, On Us, and a Shop by Category row.", caption: "Home page on the new theme." }
+  - { src: ../../assets/work/jrb/what-the-foundation-d.png, url: jonesroadbeauty.com/products/what-the-foundation, alt: "What The Foundation product page with a grid of shade swatches grouped from fair to deep.", caption: "Product page with the shade grid, grouped from fair to deep." }
+  - { src: ../../assets/work/jrb/miracle-balm-d.png, url: jonesroadbeauty.com/products/miracle-balm, alt: "Miracle Balm product page with size options, shade swatches by type and links to compare shades.", caption: "Shade choice by type, with a link to compare shades side by side." }
+  - { src: ../../assets/work/jrb/holiday-mini-set-d.png, url: jonesroadbeauty.com/pages/holiday-mini-set, alt: "Build a Mini Set page with tiered discounts of 20, 25 and 30 percent and a running Your Mini Set panel.", caption: "The mini set builder: the page where the cart bug lived." }
+  - { src: ../../assets/work/jrb/quiz-landing-d.png, url: jonesroadbeauty.com/pages/quiz-landing, alt: "Find Your Perfect Match quiz landing page with a smiling model holding a product.", caption: "Quiz landing page." }
+  - { src: ../../assets/work/jrb/our-stores-d.png, url: jonesroadbeauty.com/pages/our-stores, alt: "Stores page with a photo of a Jones Road store and a find-a-store filter by state.", caption: "One of the many static pages moved over from the old theme." }
+  - { src: ../../assets/work/jrb/home-m.png, device: mobile, url: jonesroadbeauty.com, alt: "Jones Road home page on a phone." }
+  - { src: ../../assets/work/jrb/what-the-foundation-m.png, device: mobile, url: jonesroadbeauty.com/products/what-the-foundation, alt: "Foundation shade grid on a phone." }
+  - { src: ../../assets/work/jrb/holiday-mini-set-m.png, device: mobile, url: jonesroadbeauty.com/pages/holiday-mini-set, alt: "Mini set builder on a phone." }
 ---
-## The rebuild
+## The migration
 
-Between April and June 2026, at EcomExperts, I helped move Jones Road Beauty to a new Shopify theme built on the agency's Base theme. My parts included:
+Jones Road is a well-known US beauty brand with a large, busy Shopify store. At EcomExperts I was responsible for moving it from its old theme onto the agency's **Base theme**, the shared starting point I helped define and improve over four months of working on it.
 
-- static pages and a set of landing pages
-- a kit builder
-- a new product hero
-- a shade grid and chart, and the **shade comparison modal**
-- a sticky add-to-cart bar
-- a quiz landing page
+That meant rebuilding the store page by page on the new foundation, without breaking a shop that sells every day:
 
-That came to 160 commits.
+- the **static pages**: returns and exchanges, stores, loyalty, open casting and product education
+- a full **set of landing pages** with storytelling, testimonials and a mini buy box
+- a **kit builder** and the **mini set builder**
+- a new **product hero**, the **shade grid and chart**, and the **shade comparison modal**
+- a **sticky add-to-cart bar**
+- the **quiz landing page**
+
+That came to **160 commits** in the main build, and everything I learned went back into Base, so the agency's next stores start from a better place.
 
 ## The cart bug
 
 In December 2026 the store had a cart problem that **no one had solved for 14 days**. Shopify support had narrowed it down. I came at it fresh.
 
-I slowed down the browser on purpose to watch every cart request. There turned out to be three causes acting together:
+I slowed the browser down on purpose to watch every cart request. There turned out to be three causes acting together:
 
 1. a stray cookie
 2. Shopify limiting requests (rate-limit errors)
@@ -42,4 +56,4 @@ I shipped four fixes in one pull request, and it was merged. After the fix, no n
 
 ## What I learned
 
-Fresh eyes and careful measurement beat guessing. The fix was small once the cause was visible.
+A migration is mostly care: knowing every page a customer might land on, and making sure each one still works. And fresh eyes plus careful measurement beat guessing. The cart fix was small once the cause was visible.

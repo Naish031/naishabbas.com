@@ -15,7 +15,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <p>Catalogue · <b>{String(work.length).padStart(2, '0')}</b> featured · <b>{String(archive.length).padStart(2, '0')}</b> more</p>
       </div>
       <p class="sec-lede">Apps, online stores and the AI systems behind them. Each case study says what the problem was, what I did (my part, clearly), how, and what changed. Numbers are only the ones I can show.</p>
-      <ul class="grid">
+      <ul class="grid" data-stagger>
         {work.map((entry, i) => <ProjectCard entry={entry} headingLevel="h2" eager={i < 3} priority={i === 0} />)}
       </ul>
     </section>
@@ -25,7 +25,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <h2 id="more-title">More work</h2>
         <p>Smaller projects and earlier roles</p>
       </div>
-      <ul class="archive">
+      <ul class="archive" data-stagger>
         {archive.map((item) => (
           <li class="row" data-reveal>
             <div class="row__meta">

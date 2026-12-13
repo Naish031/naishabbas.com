@@ -20,6 +20,14 @@ const work = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().optional(),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    // Screens of the live site: desktop shots get a browser frame, mobile shots a phone frame.
+    gallery: z.array(z.object({
+      src: image(),
+      alt: z.string(),
+      url: z.string(), // shown in the frame's address bar, e.g. "machnutrition.co.uk/products/elevate"
+      caption: z.string().optional(),
+      device: z.enum(['desktop', 'mobile']).default('desktop'),
+    })).default([]),
   }),
 });
 

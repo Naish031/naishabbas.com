@@ -12,16 +12,17 @@ const count = String(work.length).padStart(2, '0');
   <div class="wrap">
     <div class="hero">
       <div>
-        <p class="kicker">Spec sheet <span>No. 01</span> — Home</p>
-        <h1>I went from writing every line by hand to running <mark>AI agents</mark> that ship client work end to end.</h1>
-        <p class="sub">Developer in Islamabad. Shopify, React, React Native and AI workflows.</p>
+        <p class="kicker"><i class="pulse" aria-hidden="true"></i><span data-clock>Islamabad, Pakistan · PKT</span></p>
+        <h1 data-split>I went from writing every line by hand to running <mark>AI agents</mark> that ship client work end to end.</h1>
+        <p class="sub">Developer in Islamabad. Right now I'm building <span class="rot" data-rotate='["Shopify stores","AI workflows","mobile screens","explainer films"]'><span class="sr-only">Shopify stores, AI workflows, mobile screens and explainer films.</span><span class="rot__text" aria-hidden="true">Shopify stores</span><span class="rot__caret" aria-hidden="true"></span></span></p>
         <div class="ctas">
           <a class="btn btn--accent" href="#work">See the work <span aria-hidden="true">↓</span></a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
 
-      <aside class="label" aria-labelledby="facts-title">
+      <div class="card3d" data-flip-card>
+      <aside class="label label--front" aria-labelledby="facts-title" data-face="front">
         <div class="label__head"><strong id="facts-title">{site.name}</strong><span>{site.role}</span></div>
         <dl class="rows">
           <div><dt>Based in</dt><dd>{site.location}</dd></div>
@@ -30,11 +31,22 @@ const count = String(work.length).padStart(2, '0');
           <div><dt>Works in</dt><dd>Shopify, React, React Native, AI workflows</dd></div>
         </dl>
         <p class="facts-title">Key figures</p>
-        <ul class="facts">
-          {keyFigures.map((f) => <li><strong>{f.value}</strong><span>{f.label}</span></li>)}
+        <ul class="facts" data-reveal>
+          {keyFigures.map((f) => <li><strong data-count={f.count} data-suffix={f.suffix}>{f.value}</strong><span>{f.label}</span></li>)}
         </ul>
-        <div class="barcode"><i aria-hidden="true"></i><span>NA-2026-12</span></div>
+        <div class="barcode"><i aria-hidden="true"></i><button type="button" class="flip" data-flip aria-pressed="false">Turn over <span aria-hidden="true">↻</span></button></div>
       </aside>
+      <aside class="label label--back" aria-labelledby="back-title" data-face="back">
+        <div class="label__head"><strong id="back-title">Contents</strong><span>Back of the box</span></div>
+        <dl class="rows">
+          <div><dt>Made of</dt><dd>Shopify and Liquid, React and React Native, TypeScript, Python, GSAP</dd></div>
+          <div><dt>Powered by</dt><dd>AI agents with rules, skills and checks I wrote, plus a person who reviews everything</dd></div>
+          <div><dt>Best for</dt><dd>Brands that want a store shipped properly, and teams that want AI to actually help</dd></div>
+          <div><dt>Made in</dt><dd>Islamabad, Pakistan. Ships worldwide (remote).</dd></div>
+        </dl>
+        <div class="barcode"><span class="batch">Batch NA-2026-12</span><button type="button" class="flip" data-flip aria-pressed="false">Turn back <span aria-hidden="true">↺</span></button></div>
+      </aside>
+      </div>
     </div>
 
     <HeroFilm />
@@ -45,7 +57,7 @@ const count = String(work.length).padStart(2, '0');
         <p>Catalogue · <b>{count}</b> items · 2026</p>
       </div>
       <p class="sec-lede">Apps, online stores and the AI systems behind them. Each card shows what it is, what I used and what changed.</p>
-      <ul class="grid">
+      <ul class="grid" data-stagger>
         {work.map((entry) => <ProjectCard entry={entry} />)}
       </ul>
       <div class="clients" data-reveal>
@@ -112,7 +124,37 @@ const count = String(work.length).padStart(2, '0');
   .facts span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
   .barcode { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; }
   .barcode i { display: block; height: 34px; width: 150px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); }
-  .barcode span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .barcode .batch { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .flip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .flip:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+  .flip span { font-size: 14px; transition: transform 0.4s var(--ease); }
+  .flip:hover span { transform: rotate(180deg); }
+
+  /* The fact card turns over like a product label. */
+  .card3d { display: grid; perspective: 1400px; }
+  .card3d > .label { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.8s var(--ease); }
+  .label--back { transform: rotateY(-180deg); display: flex; flex-direction: column; }
+  .label--back .barcode { margin-top: auto; }
+  .card3d.is-flipped .label--front { transform: rotateY(180deg); }
+  .card3d.is-flipped .label--back { transform: rotateY(0deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .card3d > .label { transition: none; }
+    .label--back { transform: none; visibility: hidden; }
+    .card3d.is-flipped .label--front { transform: none; visibility: hidden; }
+    .card3d.is-flipped .label--back { visibility: visible; }
+  }
+
+  /* Barcode prints in, bar by bar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .barcode i { clip-path: inset(0 100% 0 0); animation: print 1.1s steps(18) 0.5s forwards; }
+    .js .label--front { animation: label-in 0.9s var(--ease) backwards; }
+  }
+  @keyframes print { to { clip-path: inset(0 0 0 0); } }
+  @keyframes label-in { from { opacity: 0; transform: translateY(18px) rotate(1.2deg); } }
+
+  .kicker .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(255, 74, 28, 0.5); }
+  @media (prefers-reduced-motion: no-preference) { .kicker .pulse { animation: pulse 2.2s ease-out infinite; } }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255, 74, 28, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 74, 28, 0); } }
 
 
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }

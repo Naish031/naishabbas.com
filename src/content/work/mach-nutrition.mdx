@@ -4,26 +4,47 @@ order: 5
 sku: NA-05
 code: MACH
 tag: Freelance
-summary: A freelance Shopify theme for a UK supplements brand, built on my own.
-role: Sole developer
-dates: Oct–Nov 2026
-builtWith: [Shopify, Liquid, GSAP]
+summary: I built and launched the whole Shopify store for a UK travel-hydration brand, as the only developer.
+role: Sole developer, from the first commit to launch and beyond
+dates: Oct 2026 – now
+builtWith: [Shopify, Liquid, JavaScript, GSAP]
 results:
-  - { label: Accessibility failures, value: 7 → 0, hi: true }
+  - { label: Store, value: Live since Nov 2026, hi: true }
+  - { label: Custom sections, value: '44' }
   - { label: Lighthouse accessibility, value: '100' }
-  - { label: Decisions written down, value: '54' }
-cover: ../../assets/work/mach-nutrition.png
-coverAlt: "A large zero next to seven dots, showing accessibility failures cut from seven to zero."
+cover: ../../assets/work/mach/home-d.png
+coverAlt: "The Mach home page: a plane wing above the clouds at sunset, with the line Travel Better. Feel Better."
+links:
+  - { label: Visit the live store, href: 'https://machnutrition.co.uk' }
+gallery:
+  - { src: ../../assets/work/mach/home-d.png, url: machnutrition.co.uk, alt: "Mach home page hero: a plane wing above the clouds at sunset, with Shop the bundle and See the science buttons.", caption: "Home page. On desktop the hero opens a scroll story animated with GSAP; phones get a lighter, static version." }
+  - { src: ../../assets/work/mach/elevate-d.png, url: machnutrition.co.uk/products/elevate, alt: "Elevate product page with a yellow product box, benefit icons, subscribe-and-save plans every 4, 6 or 8 weeks, and an add-to-cart button.", caption: "Product page: subscribe-and-save plans, benefit rows and a routine upsell, all editable by the client." }
+  - { src: ../../assets/work/mach/bundle-d.png, url: machnutrition.co.uk/products/daily-hydration-bundle, alt: "Daily Hydration Bundle page showing both product boxes and a What's in the system panel with 10 Elevate and 10 Restore sticks.", caption: "Bundle page, with a clear breakdown of what's in the box." }
+  - { src: ../../assets/work/mach/science-d.png, url: machnutrition.co.uk/pages/the-science, alt: "The Science page: large headline The Science of Flying Better around an aeroplane window showing a cockpit.", caption: "The Science page, built around an aeroplane window." }
+  - { src: ../../assets/work/mach/gift-card-d.png, url: machnutrition.co.uk/products/gift-card, alt: "Gift card page designed as a boarding pass from Here to Anywhere, with amounts of £10, £25, £35 and £50.", caption: "Gift cards as boarding passes, with a matching custom email. Live since December 2026." }
+  - { src: ../../assets/work/mach/404-d.png, url: machnutrition.co.uk/404, alt: "Branded 404 page reading This page missed its connection, with links back to the shop.", caption: "Even the 404 page stays on brand: \"This page missed its connection.\"" }
+  - { src: ../../assets/work/mach/home-m.png, device: mobile, url: machnutrition.co.uk, alt: "Mach home page on a phone." }
+  - { src: ../../assets/work/mach/elevate-m.png, device: mobile, url: machnutrition.co.uk/products/elevate, alt: "Elevate product page on a phone." }
+  - { src: ../../assets/work/mach/gift-card-m.png, device: mobile, url: machnutrition.co.uk/products/gift-card, alt: "Gift card boarding pass on a phone." }
 ---
-## The problem
+## The brief
 
-Mach Nutrition, a UK supplements brand, needed a new Shopify theme. The old one was slow on phones and had accessibility problems: some people using a keyboard or a screen reader could not use parts of the store.
+Mach makes hydration sticks for people who fly: Elevate before the flight and Restore after it. They needed a store that felt as considered as the product: calm, premium and fast, on phones most of all.
 
-## What I did
+## What I built
 
-Mach is my own freelance client, and I was the only developer. I built the new theme on Shopify's Impact theme with custom sections and a scroll-driven product story animated with GSAP. It launched on 7 November 2026.
+Mach is my own freelance client. I was the only developer, from the first commit in October 2026 to the launch on **7 November 2026**, and I still look after it. I started from Shopify's Impact theme and built a custom layer of **44 sections and 32 snippets** on top of it:
 
-I wrote down every important decision as I went (**54 in total**), so the client or the next developer can see why things are the way they are.
+- **Product pages** for Elevate, Restore and the Daily Hydration Bundle, with subscribe-and-save plans, ingredient cards with doses, a flight timeline, comparisons and real reviews
+- a **home page scroll story**, with a cockpit and clouds animated with GSAP, which falls back to a calm static version for phones and for people who turn motion off
+- **The Science** page, which explains every ingredient
+- **gift cards designed as boarding passes**, with a matching custom email
+- a **cart drawer** with a free-shipping bar, a **mega menu** and a mobile menu
+- contact, FAQ and policy pages, and a branded 404
+
+## Built for the client to run
+
+The owner edits the live store directly, so every section can be added, moved and edited in Shopify's theme editor, without code. I wrote a small audit script that flags anything the owner couldn't change without a developer, and fixed every case.
 
 ## Quality pass
 
@@ -35,9 +56,10 @@ Before launch I ran a full quality pass. These are lab results on the preview th
 | Lighthouse accessibility score | 92–96 | **100** |
 | Lighthouse mobile performance | 57–59 (old live theme) | 65–82 |
 
-Mobile performance improved, but it is still short of the target of 90 I set. I'd rather show that than hide it.
+I tested every page with only a keyboard, at 200% and 400% zoom, and with motion turned off. Mobile performance improved, but it is still short of the target of 90 I set. I'd rather show that than hide it.
 
-## Result
+## How I worked
 
-- A live, accessible store for a real brand
-- 124 commits and 54 documented decisions
+- a safe release flow: a branch for each feature, a preview theme for review, then staging, then live, with rollback points
+- **54 decisions** written down, so the owner or the next developer can see why things are the way they are
+- AI coding agents for the heavy lifting, working to project rules I wrote, with every change checked in a real browser before it shipped

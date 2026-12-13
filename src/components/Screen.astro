@@ -1,0 +1,60 @@
+---
+// One live screen in a frame: a browser bar for desktop shots, a phone body for mobile shots.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  url: string;
+  caption?: string;
+  device?: 'desktop' | 'mobile';
+  eager?: boolean;
+  sizes?: string;
+}
+const { src, alt, url, caption, device = 'desktop', eager = false, sizes } = Astro.props;
+const isPhone = device === 'mobile';
+---
+<figure class:list={['screen', isPhone ? 'screen--phone' : 'screen--desk']} data-reveal>
+  <div class="frame">
+    {!isPhone && (
+      <div class="bar" aria-hidden="true">
+        <span class="dot"></span>
+        <span class="url">{url}</span>
+        <span class="live">Live</span>
+      </div>
+    )}
+    {isPhone && <span class="notch" aria-hidden="true"></span>}
+    <div class="shot">
+      <Image
+        src={src}
+        alt={alt}
+        widths={isPhone ? [300, 600] : [640, 1000, 1440]}
+        sizes={sizes ?? (isPhone ? '(max-width: 760px) 70vw, 280px' : '(max-width: 860px) 100vw, 860px')}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .screen { margin: 0; }
+  .frame { position: relative; background: var(--card); border: 1.5px solid var(--ink); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border-bottom: 1.5px solid var(--ink); font-family: var(--mono); font-size: 11.5px; background: var(--paper); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 74, 28, 0.18); flex: none; }
+  .url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .live { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--ink); padding: 1px 6px; }
+  .shot { overflow: hidden; }
+  .shot :global(img) { display: block; width: 100%; height: auto; transform-origin: 50% 0; transition: transform 1.2s var(--ease); }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  .screen--phone .frame { border-radius: 30px; border-width: 2px; padding: 8px; background: var(--ink); }
+  .screen--phone .shot { border-radius: 22px; aspect-ratio: 390 / 844; }
+  .screen--phone .shot :global(img) { height: 100%; object-fit: cover; object-position: top; }
+  .notch { position: absolute; top: 14px; left: 50%; translate: -50% 0; width: 64px; height: 16px; border-radius: 10px; background: var(--ink); z-index: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .screen--desk:hover .shot :global(img) { transform: scale(1.025); }
+  }
+</style>

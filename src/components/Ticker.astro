@@ -4,7 +4,7 @@
 // and it does not move at all for people who ask for reduced motion.
 import { now } from '../data/site';
 ---
-<div class="ticker" data-ticker>
+<aside class="ticker" data-ticker aria-label="What I am doing now">
   <a class="ticker__tag" href="/now/">Now<span class="sr-only">: what I'm doing this month</span></a>
   <div class="ticker__viewport">
     <div class="ticker__track">
@@ -21,7 +21,7 @@ import { now } from '../data/site';
     <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><rect x="4" y="3" width="3" height="10" /><rect x="9" y="3" width="3" height="10" /></svg>
     <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3l8 5-8 5z" /></svg>
   </button>
-</div>
+</aside>
 
 <script>
   const root = document.querySelector('[data-ticker]');

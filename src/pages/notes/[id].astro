@@ -12,7 +12,7 @@ const { Content } = await render(entry);
 const date = entry.data.date;
 const fmt = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={entry.data.title} description={entry.data.summary} type="article">
+<Base title={entry.data.title} description={entry.data.summary} type="article" progress>
   <article class="wrap">
     <header class="n-head">
       <p class="kicker"><a href="/notes/">Notes</a> / <time datetime={date.toISOString()}>{fmt}</time></p>

@@ -35,8 +35,8 @@ export const now = [
 ];
 
 export const keyFigures = [
-  { value: '800+', label: 'commits in 2026' },
-  { value: '3 yrs', label: 'shipping, since 2023' },
+  { value: '800+', label: 'commits in 2026', count: 800, suffix: '+' },
+  { value: '3 yrs', label: 'shipping, since 2023', count: 3, suffix: ' yrs' },
   { value: '1st', label: 'First Class Honours' },
   { value: '1 app', label: 'on the App Store' },
 ];
