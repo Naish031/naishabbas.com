@@ -9,7 +9,7 @@ export const bio = [
 
 export const timeline = [
   { when: 'Feb 2026 – now', what: 'Shopify Developer', where: 'EcomExperts, Islamabad', note: 'Theme builds and migrations for international beauty, wellness and food brands. Designed the AI workflow used across the agency’s Base theme.' },
-  { when: 'Jan – May 2026', what: 'Contract mobile developer', where: 'Mise It, via Vemely', note: 'Built the mobile screens of a recipe and meal-planning app, now live on the App Store.' },
+  { when: 'Jan – May 2026', what: 'Contract mobile developer', where: 'Mise It, via Veme.ly', note: 'Built the mobile screens of a recipe and meal-planning app, now live on the App Store.' },
   { when: 'Jul 2025 – Feb 2026', what: 'Software Engineer', where: 'Xgrid, Islamabad', note: 'Built an internal inventory system with senior developers, then led the redesign of the Xpulse web and iOS app in Flutter.' },
   { when: 'Nov 2023 – May 2025', what: 'Junior Front-End Developer', where: 'Veme.ly, Canada (remote)', note: 'Client work for MDA Space, Flash Cosmetics and KNK Associates: Next.js, Vue and GSAP.' },
   { when: 'May – Sep 2023', what: 'Front-End Developer Intern', where: 'OBS Technologia, Islamabad', note: 'Turned Figma designs into responsive React layouts with the QA and design teams.' },

@@ -34,7 +34,7 @@ export const now = [
   'Learning GTM, GA4 and Meta event tracking',
   'Making AI explainer videos',
   'Improving my AI workflow every week',
-  'Going deeper into AI, one real project at a time',
+  'Learning end-to-end AI systems and agents',
 ];
 
 export const keyFigures = [
