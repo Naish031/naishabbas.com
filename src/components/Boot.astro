@@ -1,28 +1,23 @@
 ---
-// First-visit loader. Blocks drop onto a dashed board, like a stacking game,
-// and build the "NA" monogram from the favicon. It shows once per browser session,
-// never for people who ask for reduced motion, and a CSS failsafe hides it after
-// a few seconds even if no script runs. Click, scroll or any key skips it.
+// First-visit loader: "Tune in + Sweep". The dashed board flickers like a screen
+// finding its signal while a segmented bar fills underneath in uneven bursts. Each
+// segment that fills locks its column into the "NA" monogram from the favicon.
+// It shows once per browser session, never for people who ask for reduced motion,
+// and a CSS failsafe hides it after a few seconds even if no script runs.
+// Click, scroll or any key skips it.
 const N = ['10001', '11001', '10101', '10011', '10001', '10001', '10001'];
 const A = ['01110', '10001', '10001', '11111', '10001', '10001', '10001'];
 const rows = N.map((r, i) => r + '0' + A[i]);
 const COLS = rows[0].length;
-
-// Bottom rows land first, with a little fixed jitter so it feels played, not printed.
-let seed = 11;
-const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-const lit: { x: number; y: number; k: number }[] = [];
-rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === '1') lit.push({ x, y, k: rows.length - y + rnd() * 1.8 }); }));
-lit.sort((a, b) => a.k - b.k);
-const order = new Map(lit.map((c, i) => [`${c.x},${c.y}`, i]));
-const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ y, on: c === '1', i: order.get(`${x},${y}`) })));
+const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ x, on: c === '1' })));
 ---
-<div class="boot" data-boot aria-hidden="true" style={`--cols:${COLS};--n:${lit.length}`}>
+<div class="boot" data-boot aria-hidden="true" style={`--cols:${COLS}`}>
   <div class="boot__frame">
     <p class="boot__row"><span>Naish Abbas</span><span>Shopify &amp; AI developer</span></p>
     <div class="boot__board">
-      {cells.map((c) => (c.on ? <i class="on" style={`--i:${c.i};--y:${c.y}`} /> : <i />))}
+      {cells.map((c) => <i data-x={c.x} data-on={c.on ? '1' : undefined} />)}
     </div>
+    <div class="boot__bar">{Array.from({ length: COLS }, () => <b />)}</div>
     <p class="boot__row boot__row--meta"><span data-boot-status>Stacking blocks</span><span class="boot__count" data-boot-count>000</span></p>
   </div>
 </div>
@@ -34,12 +29,44 @@ const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ y, on: c === '1', i
   const boot = document.querySelector('[data-boot]');
   const count = boot.querySelector('[data-boot-count]');
   const status = boot.querySelector('[data-boot-status]');
+  const segs = [...boot.querySelectorAll('.boot__bar b')];
+  const cells = [...boot.querySelectorAll('.boot__board i')].map((el) => ({ el, x: +el.dataset.x, on: el.dataset.on === '1' }));
+  const COLS = segs.length;
   const steps = ['Stacking blocks', 'Loading the work', 'Waking the agents'];
-  const n = Number(getComputedStyle(boot).getPropertyValue('--n')) || 36;
-  const DUR = 150 + n * 26 + 480; // matches the CSS drop timing
+  // Uneven bursts and pauses, like a real download: [time, progress] pairs.
+  const keys = [[0, 0], [0.16, 0.2], [0.3, 0.27], [0.46, 0.55], [0.6, 0.6], [0.72, 0.86], [0.8, 0.9], [0.9, 1], [1, 1]];
+  const curve = (p) => {
+    for (let i = 1; i < keys.length; i++) {
+      const [a, va] = keys[i - 1], [b, vb] = keys[i];
+      if (p <= b) { const t = (p - a) / (b - a); return va + (vb - va) * t * t * (3 - 2 * t); }
+    }
+    return 1;
+  };
+  const DUR = 2200;
   const t0 = performance.now();
+  const locked = new Set();
+  let last = 0;
   let done = false;
 
+  const lockColumn = (k) => {
+    if (locked.has(k)) return;
+    locked.add(k);
+    cells.forEach((c) => {
+      if (c.x !== k) return;
+      c.el.classList.remove('lit', 'noise');
+      if (c.on) c.el.classList.add('lock');
+    });
+  };
+  const flicker = (q) => {
+    const pOn = 0.15 + 0.7 * Math.pow(q, 1.4);
+    const pNoise = 0.32 * Math.pow(1 - q, 1.6);
+    cells.forEach((c) => {
+      if (locked.has(c.x)) return;
+      const lit = c.on ? Math.random() < pOn : Math.random() < pNoise;
+      c.el.classList.toggle('lit', lit);
+      c.el.classList.toggle('noise', lit && !c.on);
+    });
+  };
   const out = () => {
     boot.classList.add('is-out');
     try { sessionStorage.setItem('na-booted', '1'); } catch (e) {}
@@ -49,16 +76,23 @@ const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ y, on: c === '1', i
   const finish = () => {
     if (done) return;
     done = true;
+    for (let k = 0; k < COLS; k++) lockColumn(k);
+    segs.forEach((s) => { s.classList.add('on'); s.classList.remove('head'); });
     count.textContent = '100';
     status.textContent = 'Ready';
     boot.classList.add('is-done');
-    setTimeout(out, 280);
+    setTimeout(out, 300);
   };
   const tick = (t) => {
     if (done) return;
     const p = Math.min(1, (t - t0) / DUR);
-    count.textContent = String(Math.round(p * 100)).padStart(3, '0');
-    status.textContent = steps[Math.min(steps.length - 1, Math.floor(p * steps.length))];
+    const q = curve(p);
+    count.textContent = String(Math.round(q * 100)).padStart(3, '0');
+    status.textContent = steps[Math.min(steps.length - 1, Math.floor(q * steps.length))];
+    const full = q >= 0.999 ? COLS : Math.floor(q * COLS);
+    segs.forEach((s, k) => { s.classList.toggle('on', k < full); s.classList.toggle('head', k === full && q < 1); });
+    for (let k = 0; k < full; k++) lockColumn(k);
+    if (t - last > 70) { last = t; flicker(q); }
     if (p < 1) requestAnimationFrame(tick); else finish();
   };
   requestAnimationFrame(tick);
@@ -109,31 +143,24 @@ const cells = rows.flatMap((r, y) => [...r].map((c, x) => ({ y, on: c === '1', i
   .boot__row--meta { border-bottom: 0; border-top: 1px dashed var(--line-dash); padding: 10px 0 0; }
   .boot__count { color: var(--accent-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  .boot__board {
-    display: grid;
-    grid-template-columns: repeat(var(--cols), var(--c));
-    gap: var(--g);
-    overflow: hidden; /* the well: blocks enter at its top edge, like a stacking game */
-  }
+  .boot__board, .boot__bar { display: grid; grid-template-columns: repeat(var(--cols), var(--c)); gap: var(--g); }
   .boot__board i { display: block; width: var(--c); height: var(--c); border: 1px dashed var(--line-dash); }
-  .boot__board i.on {
-    border: 0;
+  .boot__board i.lit, .boot__board i.lock {
+    border-color: transparent;
     background: var(--accent);
     box-shadow: inset 0 -3px 0 rgba(23, 22, 20, 0.18);
-    transform-origin: 50% 100%;
-    animation: boot-drop 480ms cubic-bezier(0.55, 0, 0.75, 0.4) both;
-    animation-delay: calc(150ms + var(--i) * 26ms);
   }
-  /* Fall from above the board, land, squash a touch, settle. */
-  @keyframes boot-drop {
-    0% { transform: translateY(calc(-1 * (var(--y) + 5) * (var(--c) + var(--g)))); opacity: 0; }
-    12% { opacity: 1; }
-    72% { transform: translateY(0); animation-timing-function: ease-out; }
-    84% { transform: scale(1.08, 0.86); }
-    100% { transform: none; opacity: 1; }
-  }
-  /* Board complete: a quick "line clear" flash in ink. */
-  .boot.is-done .boot__board i.on { animation: boot-clear 280ms steps(2, jump-none) both; }
+  .boot__board i.noise { opacity: 0.45; box-shadow: none; }
+  .boot__board i.lock { animation: boot-pop 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  @keyframes boot-pop { from { transform: scale(0.3); } to { transform: none; } }
+
+  .boot__bar b { display: block; height: clamp(6px, 0.9vw, 10px); border: 1px solid var(--line-dash); }
+  .boot__bar b.on { background: var(--accent); border-color: var(--accent); }
+  .boot__bar b.head { background: var(--ink); border-color: var(--ink); animation: boot-blink 0.35s steps(2, jump-none) infinite; }
+  @keyframes boot-blink { 50% { opacity: 0.3; } }
+
+  /* Signal found: a quick flash in ink. */
+  .boot.is-done .boot__board i.lock { animation: boot-clear 0.28s steps(2, jump-none) both; }
   @keyframes boot-clear { 0%, 100% { background: var(--accent); } 50% { background: var(--ink); } }
 
   .boot.is-out { clip-path: inset(0 0 100% 0); }
