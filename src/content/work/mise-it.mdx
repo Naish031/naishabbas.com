@@ -1,0 +1,47 @@
+---
+title: Mise It
+order: 1
+sku: NA-01
+code: MISE
+tag: Contract
+summary: The recipe and meal-planning app on the App Store. I built the mobile screens on a two-person team.
+role: Contract mobile front-end developer
+dates: Jan–May 2026
+builtWith: [React Native, Expo, TypeScript]
+results:
+  - { label: Status, value: Live on the App Store, hi: true }
+  - { label: My commits, value: '148' }
+  - { label: Team, value: 2 developers }
+links:
+  - { label: View on the App Store, href: 'https://apps.apple.com/app/id6758109416' }
+cover: ../../assets/work/mise-it.png
+coverAlt: "Three phone screens from Mise It: the kitchen counter home screen, a recipe’s prep and cooking steps, and the step-by-step cooking mode."
+---
+## The problem
+
+Recipes end up everywhere: screenshots, websites, notes on a phone. Mise It is an iPhone app that imports a recipe from anywhere and turns it into an organised meal, with a shopping list, a prep list and step-by-step cooking.
+
+## What I did
+
+I worked on it under contract from January to May 2026, as one of two developers. The project came through Vemely, the studio run by my brother, Hassan Ahmed. He built the backend and the AI that reads recipes. I built the mobile screens, which was about 40% of the development work.
+
+The screens I built include:
+
+- onboarding, and Google sign-in on Android
+- importing a recipe, with a progress ring while it is read
+- creating and editing a recipe by hand, with drag to reorder steps and swipe to delete
+- **Make-A-Meal**, which combines recipes into one meal, and its review screen
+- the **Shop It → Mise It → Make It** flow: shop, prep, then cook in a step-by-step mode
+- the meal grid, with filters and loading placeholders
+
+I also tested on real devices and reported what broke.
+
+## How
+
+React Native with Expo and Expo Router, TypeScript, NativeWind for styling, Zod to check data, and Jest for tests. The app lives in one shared code base (a monorepo) with the backend.
+
+## Result
+
+- The app is live on the App Store.
+- 148 of my commits went into the app, touching 38 test files.
+- I learned to ship mobile screens in a small team that releases often.

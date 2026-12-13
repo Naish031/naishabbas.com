@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'work'>; headingLevel?: 'h2' | 'h3'; eager?: boolean; priority?: boolean }
+const { entry, headingLevel = 'h3', eager = false, priority = false } = Astro.props;
+const d = entry.data;
+const H = headingLevel;
+const href = `/work/${entry.id}/`;
+---
+<li class="card" data-reveal>
+  <div class="card__top">
+    <span class="sku"><b>{d.sku}</b> {d.code}</span>
+    <span class="tag">{d.tag}</span>
+  </div>
+  <div class="still">
+    {d.cover
+      ? <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 420px" loading={eager || priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+      : <span aria-hidden="true">{d.code}</span>}
+  </div>
+  <div class="card__body">
+    <H class="card__title"><a href={href}>{d.title}</a></H>
+    <p class="card__line">{d.summary}</p>
+    <p class="built"><span>Built with</span>{d.builtWith.join(' · ')}</p>
+    <div class="results">
+      <table>
+        <caption>Results</caption>
+        <tbody>
+          {d.results.map((r) => (
+            <tr class={r.hi ? 'hi' : undefined}><th scope="row">{r.label}</th><td>{r.value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="read" aria-hidden="true">Read the case study →</p>
+  </div>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .card:hover, .card:focus-within { border-color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover { transform: translateY(-2px); }
+  }
+  .card__top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .sku { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+  .sku b { color: var(--accent-ink); font-weight: 500; }
+  .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; }
+  .still {
+    aspect-ratio: 32 / 15;
+    background: #141312;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .still :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .still span { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 64px; color: rgba(243, 240, 232, 0.14); }
+  .card__body { padding: 20px 18px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card__title { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: 32px; line-height: 1; letter-spacing: -0.005em; }
+  .card__title a::after { content: ''; position: absolute; inset: 0; }
+  .card__title a:focus-visible { outline: none; }
+  .card:has(.card__title a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .card__line { margin-top: 10px; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+  .built { margin-top: 18px; font-size: 14px; }
+  .built span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+  .results { margin-top: auto; padding-top: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; border-top: 3px solid var(--ink); }
+  caption { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding-bottom: 6px; caption-side: top; }
+  th, td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { text-align: left; font-weight: 400; }
+  td { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; padding-left: 12px; }
+  tr.hi td { color: var(--accent-ink); }
+  .read { margin-top: 16px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .card:hover .read { color: var(--accent-ink); }
+</style>

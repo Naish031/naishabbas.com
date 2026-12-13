@@ -1,0 +1,45 @@
+---
+title: PSX Journey
+order: 2
+sku: NA-02
+code: PSXJ
+tag: Own project
+summary: My own Pakistan Stock Exchange research app. Built solo, from the idea to the code.
+role: Solo — idea, design and build
+dates: Oct–Dec 2026
+builtWith: [Python, Next.js, Supabase]
+results:
+  - { label: Automated tests, value: '150', hi: true }
+  - { label: Home page words, value: '1,218 → 145' }
+  - { label: Team, value: Solo }
+cover: ../../assets/work/psx-journey.png
+coverAlt: "Two phone screens from PSX Journey with sample data: a holdings list and a price chart for a made-up stock."
+---
+## The problem
+
+I invest on the Pakistan Stock Exchange, and the information I needed was spread across many sites. I wanted one place to research my own portfolio, and one that is honest about what it does not know.
+
+## What I did
+
+I built it on my own, from the idea and the design to the code and the tests, between October and December 2026.
+
+- **Data:** a Python pipeline collects market data on a schedule using GitHub Actions.
+- **App:** a private, invite-only web app you can install on a phone, built with Next.js and hosted on Vercel.
+- **Security:** each person only ever sees their own data. That is enforced in the database with Supabase row-level security, and the checks grew from 18 to 29 as the app grew.
+- **Cost:** it runs on free plans.
+
+## A page you can read in one screen
+
+The first version said too much. In a redesign I cut the home page from **1,218 words to 145** and from **7,276 pixels tall to 1,300**, so the important numbers fit on one phone screen.
+
+## The honest part
+
+I tested a stock-screening idea against past prices. It showed **no proven edge**, so the app says that plainly instead of pretending it works. Knowing when a feature should not ship is part of the job.
+
+## Result
+
+- 150 automated Python tests passing
+- 135 commits, all mine
+- used every week for my own research
+
+*Every screen on this site uses made-up sample data. My real holdings never appear here.*

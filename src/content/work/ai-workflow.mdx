@@ -1,0 +1,52 @@
+---
+title: An AI workflow for a Shopify agency
+order: 3
+sku: NA-03
+code: AIWF
+tag: EcomExperts
+summary: The rules, skills and checks that let AI agents carry a client job from start to finish.
+role: Designed and maintained it
+dates: Aug–Nov 2026
+builtWith: [Claude Code, Shopify themes, Python checks]
+results:
+  - { label: Rules, value: '21' }
+  - { label: Skills, value: '12' }
+  - { label: Self-tests, value: '163', hi: true }
+cover: ../../assets/work/ai-workflow.png
+coverAlt: "Diagram of the AI workflow: 21 rules, 12 skills and 163 self-tests, and four steps from a job coming in to a person reviewing it."
+---
+## The problem
+
+At EcomExperts every client store starts from the agency's Base theme, so whatever is in Base is copied into every project. That includes the instructions for AI coding agents.
+
+In August 2026 I audited how well those instructions worked during a real client build. **None of the 7 skills fired**, and a broken automatic check was shared by **19 repositories**. The AI tools were there, but they weren't helping.
+
+## What I did
+
+I redesigned the setup and kept improving it:
+
+- an audit and plan (31 August 2026)
+- version 2 (merged 28 September)
+- version 3 (merged 27 October), followed by six smaller updates
+
+## How it works
+
+The code belongs to the agency, so this page explains the idea, not the files.
+
+1. **A job comes in.** It might be a design to build, a bug or a new section.
+2. **Agents plan and build it.** Rules tell them the house standards. Skills hold repeatable steps, such as matching a Figma design or reviewing accessibility.
+3. **Checks run on every change.** Hooks run tests and checks automatically, and the agents verify pages in a real browser.
+4. **A person reviews it.** Nothing ships without a developer and a quality inspector looking at it.
+
+Self-tests check that the rules and skills themselves still work, so the system doesn't quietly break again.
+
+## Result
+
+As of November 2026, every Base-theme project carries:
+
+- **21 rules**
+- **12 skills**
+- **5 automatic hooks** and 1 agent
+- **163 self-tests**
+
+This is how I went from writing every line by hand to running agents that carry client work from start to finish, with people still making the final call.

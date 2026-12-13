@@ -1,0 +1,60 @@
+---
+// Silent hero loop. It only loads and plays when it is on screen, never plays
+// for people who ask for reduced motion (they see the poster), and has a pause button.
+---
+<figure class="film" data-hero-film>
+  <video muted loop playsinline preload="none" poster="/media/hero-poster.webp" width="1600" height="900" aria-hidden="true" tabindex="-1">
+    <source src="/media/hero-loop.webm" type="video/webm" />
+    <source src="/media/hero-loop.mp4" type="video/mp4" />
+  </video>
+  <figcaption>
+    <span>Agents at work — a short loop, made in code</span>
+    <button type="button" class="toggle" aria-pressed="false" data-toggle hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><rect x="4" y="3" width="3" height="10" /><rect x="9" y="3" width="3" height="10" /></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3l8 5-8 5z" /></svg>
+      <span class="label">Pause</span>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-hero-film]');
+  const video = fig?.querySelector('video');
+  const btn = fig?.querySelector<HTMLButtonElement>('[data-toggle]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (fig && video && btn && !reduce.matches) {
+    let userPaused = false;
+    btn.hidden = false;
+    const setPaused = (p: boolean) => {
+      fig.classList.toggle('is-paused', p);
+      btn.setAttribute('aria-pressed', String(p));
+      btn.querySelector('.label')!.textContent = p ? 'Play' : 'Pause';
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused) video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.25 });
+    io.observe(fig);
+    btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      setPaused(userPaused);
+      if (userPaused) video.pause(); else video.play().catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  .film { border: 1px solid var(--ink); background: var(--paper); }
+  video { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; display: block; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--ink); padding: 0 0 0 14px; min-height: 44px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-left: 1px solid var(--ink); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .toggle:hover { background: var(--ink); color: var(--paper); }
+  .toggle[hidden] { display: none; }
+  .toggle svg { width: 11px; height: 11px; fill: currentColor; }
+  .ic-play { display: none; }
+  .is-paused .ic-play { display: block; }
+  .is-paused .ic-pause { display: none; }
+  @media (max-width: 760px) {
+    video { aspect-ratio: 16 / 10; }
+  }
+</style>

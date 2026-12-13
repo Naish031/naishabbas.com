@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <div class="wrap">
+    <section class="nf">
+      <p class="kicker">Error <b>404</b> — out of stock</p>
+      <h1>This page isn't on the shelf.</h1>
+      <p class="sub">The link may be old, or the page may have moved.</p>
+      <div class="ctas">
+        <a class="btn btn--accent" href="/">Go to the home page</a>
+        <a class="btn" href="/work/">See the work</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .nf { padding: 96px 0 40px; max-width: 760px; }
+  h1 { font-family: var(--display); font-stretch: 70%; font-weight: 700; font-size: clamp(48px, 7vw, 96px); line-height: 0.95; margin-top: 18px; }
+  .sub { margin-top: 18px; color: var(--muted); font-size: 19px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+</style>

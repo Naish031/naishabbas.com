@@ -1,0 +1,31 @@
+---
+title: From writing every line by hand to running AI agents
+date: 2026-12-10
+summary: How I went from avoiding AI to building the workflow my agency's AI agents follow, and why people still make the final call.
+---
+When I started in 2023, I wrote every line by hand, turning Figma designs into React pages.
+
+I wasn't always relying on AI. I picked it up step by step, using it a little more in my daily work each month, and learning where it helps and where it goes wrong. Each step made me a bit faster and kept me a step ahead.
+
+## The audit that changed my mind
+
+At EcomExperts every client store starts from one Base theme, and that theme already had instructions for AI coding agents. In August 2026 I checked how well they actually worked during a real client build.
+
+The answer: **none of the 7 skills fired**, and a broken automatic check was copied into **19 repositories**. We had AI tools, but they weren't doing anything.
+
+## What I built instead
+
+Over the next three months I rebuilt the setup in versions:
+
+- **Rules** that describe how we work and what good looks like.
+- **Skills**: written, repeatable steps, such as matching a Figma design or reviewing a page for accessibility.
+- **Hooks** that run checks automatically on every change.
+- **Self-tests** that check the rules and skills themselves, so the system can't quietly break again.
+
+Today each project carries 21 rules, 12 skills, 5 hooks and 163 self-tests.
+
+## Where people come in
+
+The goal was never to remove people. A job still ends with a developer and a quality inspector looking at it. What changed is everything before that: the agent plans, builds, checks its own work in a real browser, and hands over something worth reviewing.
+
+I am not a master of this yet. But I went from not trusting AI to designing how a team uses it, one honest step at a time.

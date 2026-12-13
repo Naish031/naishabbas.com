@@ -1,0 +1,45 @@
+---
+title: Jones Road Beauty
+order: 6
+sku: NA-06
+code: JRB
+tag: EcomExperts
+summary: A theme rebuild, and a cart bug nobody could solve for 14 days. I cracked it.
+role: Theme developer
+dates: Apr–Dec 2026
+builtWith: [Shopify, Liquid, JavaScript]
+results:
+  - { label: Cart bug, value: Fixed after 14 days, hi: true }
+  - { label: Cart re-posts found, value: 4–5 a second }
+  - { label: Commits, value: '160' }
+cover: ../../assets/work/jones-road-beauty.png
+coverAlt: "A cart icon firing repeated cart updates beside a counter reading 14 days stuck, stamped Found it."
+---
+## The rebuild
+
+Between April and June 2026, at EcomExperts, I helped move Jones Road Beauty to a new Shopify theme built on the agency's Base theme. My parts included:
+
+- static pages and a set of landing pages
+- a kit builder
+- a new product hero
+- a shade grid and chart, and the **shade comparison modal**
+- a sticky add-to-cart bar
+- a quiz landing page
+
+That came to 160 commits.
+
+## The cart bug
+
+In December 2026 the store had a cart problem that **no one had solved for 14 days**. Shopify support had narrowed it down. I came at it fresh.
+
+I slowed down the browser on purpose to watch every cart request. There turned out to be three causes acting together:
+
+1. a stray cookie
+2. Shopify limiting requests (rate-limit errors)
+3. a third-party script re-sending the cart every 151–243 milliseconds, about **4–5 times a second**
+
+I shipped four fixes in one pull request, and it was merged. After the fix, no new add-to-cart problems were reported.
+
+## What I learned
+
+Fresh eyes and careful measurement beat guessing. The fix was small once the cause was visible.

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const groups = [
+  {
+    title: 'Building',
+    items: [
+      'Using AI to make marketing content, from the script to the finished video',
+      'Improving my AI workflow every week, so each project ships faster than the last',
+      'Short explainer films from real code changes',
+    ],
+  },
+  {
+    title: 'Learning',
+    items: [
+      'Analytics tracking: Google Tag Manager, Google Analytics 4 and Meta events',
+      'The MERN stack (MongoDB, Express, React and Node.js)',
+      'How to make AI tools simple for people who are not developers',
+    ],
+  },
+  {
+    title: 'Next',
+    items: [
+      "Applying for a master's in AI or AI product engineering in Canada or Germany, for Fall 2027",
+      'IELTS Academic done: 7.0 overall (CEFR C1)',
+      'Long term: building a business of my own',
+    ],
+  },
+];
+---
+<Base title="Now" description="What Naish Abbas is building and learning this month.">
+  <div class="wrap">
+    <section class="page-top" aria-labelledby="now-title">
+      <div class="sec-head">
+        <h1 id="now-title">Now</h1>
+        <p>Updated <b>{site.updated}</b> · Islamabad</p>
+      </div>
+      <p class="sec-lede">What I'm focused on this month. This page changes as I do.</p>
+      <div class="cols">
+        {groups.map((g, gi) => (
+          <div class="col" data-reveal>
+            <h2><span>{String(gi + 1).padStart(2, '0')}</span> {g.title}</h2>
+            <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-top { padding-top: 56px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border: 2px solid var(--ink); background: var(--card); }
+  .col { padding: 28px; }
+  .col + .col { border-left: 2px solid var(--ink); }
+  h2 { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: 34px; line-height: 1; display: flex; gap: 12px; align-items: baseline; margin-bottom: 18px; }
+  h2 span { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); font-weight: 500; }
+  li { padding: 12px 0; border-top: 1px dashed var(--line-dash); }
+  li:last-child { border-bottom: 1px dashed var(--line-dash); }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    .col + .col { border-left: 0; border-top: 2px solid var(--ink); }
+  }
+  @media (max-width: 760px) { .page-top { padding-top: 32px; } .col { padding: 22px; } }
+</style>

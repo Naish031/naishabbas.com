@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, prev: work[i - 1] ?? null, next: work[i + 1] ?? null },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const isFilm = entry.id === 'code-to-video';
+---
+<Base title={d.title} description={d.summary} type="article">
+  <article class="wrap">
+    <header class="cs-head">
+      <p class="kicker"><a href="/work/">Work</a> / <b>{d.sku}</b> {d.code} · {d.tag}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+    </header>
+
+    <div class="cs-grid">
+      <aside class="spec" aria-label="Project facts">
+        <dl>
+          <div><dt>My role</dt><dd>{d.role}</dd></div>
+          <div><dt>When</dt><dd>{d.dates}</dd></div>
+          <div><dt>Built with</dt><dd>{d.builtWith.join(' · ')}</dd></div>
+        </dl>
+        <table>
+          <caption>Results</caption>
+          <tbody>
+            {d.results.map((r) => <tr class={r.hi ? 'hi' : undefined}><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}
+          </tbody>
+        </table>
+        {d.links.length > 0 && (
+          <ul class="links">
+            {d.links.map((l) => <li><a class="btn btn--accent" href={l.href}>{l.label} <span aria-hidden="true">↗</span></a></li>)}
+          </ul>
+        )}
+      </aside>
+
+      <div class="cs-main">
+        {isFilm ? (
+          <figure class="film">
+            <video controls preload="none" playsinline poster="/media/trailer-poster.webp" width="1920" height="1080">
+              <source src="/media/trailer.mp4" type="video/mp4" />
+            </video>
+            <figcaption>The portfolio trailer, 44 seconds, made in code from my own films. Music: “Chasing Daylight” by Scott Buckley (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</figcaption>
+          </figure>
+        ) : d.cover && (
+          <figure class="cover">
+            <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 1000, 1600]} sizes="(max-width: 860px) 100vw, 860px" loading="eager" />
+          </figure>
+        )}
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="More case studies">
+      {prev ? <a href={`/work/${prev.id}/`} rel="prev"><span class="kicker">Previous</span><strong>{prev.data.title}</strong></a> : <span />}
+      {next ? <a href={`/work/${next.id}/`} rel="next" class="to-right"><span class="kicker">Next</span><strong>{next.data.title}</strong></a> : <a href="/work/" class="to-right"><span class="kicker">Back to</span><strong>All work</strong></a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cs-head { padding: 56px 0 40px; border-bottom: 2px solid var(--ink); }
+  .cs-head .kicker a { text-decoration: underline; text-underline-offset: 3px; }
+  h1 { font-family: var(--display); font-stretch: 70%; font-weight: 700; font-size: clamp(48px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.015em; margin-top: 18px; text-wrap: balance; }
+  .lede { margin-top: 18px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); max-width: 34em; }
+
+  .cs-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 56px; padding-top: 40px; align-items: start; }
+  .spec { position: sticky; top: 96px; background: var(--card); border: 2px solid var(--ink); padding: 18px 20px; }
+  .spec dl > div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .spec dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .spec dd { margin-top: 2px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; border-top: 3px solid var(--ink); margin-top: 18px; }
+  caption { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding: 14px 0 6px; caption-side: top; }
+  th, td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { text-align: left; font-weight: 400; }
+  td { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; padding-left: 12px; }
+  tr.hi td { color: var(--accent-ink); }
+  .links { margin-top: 18px; display: grid; gap: 10px; }
+  .links .btn { width: 100%; justify-content: space-between; }
+
+  .cover, .film { margin-bottom: 40px; border: 1px solid var(--ink); background: #141312; }
+  .cover :global(img), .film video { width: 100%; height: auto; display: block; }
+  .film figcaption { background: var(--paper); border-top: 1px solid var(--ink); padding: 10px 14px; font-size: 13.5px; color: var(--muted); }
+  .film figcaption a { text-decoration: underline; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 3px solid var(--ink); }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 80px; border-top: 2px solid var(--ink); padding-top: 20px; }
+  .pager a { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+  .pager strong { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: clamp(24px, 2.6vw, 36px); line-height: 1; }
+  .pager a:hover strong { color: var(--accent-ink); }
+  .to-right { text-align: right; align-items: flex-end; }
+
+  @media (max-width: 860px) {
+    .cs-grid { grid-template-columns: 1fr; gap: 32px; }
+    .spec { position: static; }
+  }
+  @media (max-width: 760px) {
+    .cs-head { padding: 32px 0 28px; }
+  }
+</style>

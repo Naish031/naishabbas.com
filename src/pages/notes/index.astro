@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Notes" description="Field notes on building with AI, Shopify and video, written from real projects.">
+  <div class="wrap">
+    <section class="page-top" aria-labelledby="notes-title">
+      <div class="sec-head">
+        <h1 id="notes-title">Notes</h1>
+        <p>Field notes · <b>{String(notes.length).padStart(2, '0')}</b> entries</p>
+      </div>
+      <p class="sec-lede">Short notes from real projects: what I tried, what worked and what I learned.</p>
+      <ol class="list">
+        {notes.map((n, i) => (
+          <li data-reveal>
+            <span class="num">{String(notes.length - i).padStart(2, '0')}</span>
+            <div>
+              <h2><a href={`/notes/${n.id}/`}>{n.data.title}</a></h2>
+              <p>{n.data.summary}</p>
+            </div>
+            <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-top { padding-top: 56px; }
+  .list { margin-top: 16px; }
+  li { position: relative; display: grid; grid-template-columns: 64px 1fr 140px; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  li:hover h2 { color: var(--accent-ink); }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); }
+  h2 { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.05; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  li p { margin-top: 8px; color: var(--muted); max-width: 40em; }
+  time { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
+  @media (max-width: 760px) {
+    .page-top { padding-top: 32px; }
+    li { grid-template-columns: 1fr; gap: 6px; }
+    time { text-align: left; order: -1; }
+    .num { display: none; }
+  }
+</style>

@@ -1,0 +1,37 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Add a project: drop a new .mdx file in src/content/work/. No layout code needed.
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    order: z.number(),
+    sku: z.string(), // e.g. "NA-01"
+    code: z.string(), // short label, e.g. "MISE"
+    tag: z.string(), // Contract, Freelance, Own project, EcomExperts...
+    summary: z.string(), // one plain sentence for the card
+    role: z.string(), // what I did, in one line
+    dates: z.string(),
+    builtWith: z.array(z.string()),
+    results: z.array(z.object({ label: z.string(), value: z.string(), hi: z.boolean().optional() })),
+    featured: z.boolean().default(true),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  }),
+});
+
+// Add a note: drop a new .mdx file in src/content/notes/.
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/notes' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { work, notes };

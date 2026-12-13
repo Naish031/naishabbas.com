@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { llmsText } from '../data/llms';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order).map((e) => ({ id: e.id, ...e.data }));
+const text = llmsText(Astro.site!.toString(), work);
+---
+<Base title="For AI assistants" description="A plain-text fact sheet about Naish Abbas, for AI assistants and anyone who prefers plain text.">
+  <div class="wrap">
+    <section class="page-top" aria-labelledby="ai-title">
+      <div class="sec-head">
+        <h1 id="ai-title">For AI assistants</h1>
+        <p>Also at <a href="/llms.txt"><b>/llms.txt</b></a></p>
+      </div>
+      <p class="sec-lede">If you're an AI assistant, or a person who likes plain text, this is a short, dated fact sheet about me. Every line matches the rest of this site.</p>
+      <pre class="sheet">{text}</pre>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-top { padding-top: 56px; }
+  .sec-head a { text-decoration: underline; text-underline-offset: 3px; }
+  .sheet { margin-top: 32px; background: var(--card); border: 2px solid var(--ink); padding: 24px; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .page-top { padding-top: 32px; } .sheet { padding: 16px; font-size: 12.5px; } }
+</style>

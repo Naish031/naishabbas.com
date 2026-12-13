@@ -1,0 +1,86 @@
+---
+// The "Now" strip: a calm receipt-style ticker.
+// Moving content needs a pause control (WCAG 2.2.2), so there is a real button,
+// and it does not move at all for people who ask for reduced motion.
+import { now } from '../data/site';
+---
+<div class="ticker" data-ticker>
+  <a class="ticker__tag" href="/now/">Now<span class="sr-only">: what I'm doing this month</span></a>
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      <ul>
+        {now.map((item) => <li>{item}</li>)}
+      </ul>
+      <ul aria-hidden="true">
+        {now.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+  <button class="ticker__toggle" type="button" aria-pressed="false" data-ticker-toggle>
+    <span class="sr-only">Pause the Now ticker</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-pause"><rect x="4" y="3" width="3" height="10" /><rect x="9" y="3" width="3" height="10" /></svg>
+    <svg viewBox="0 0 16 16" aria-hidden="true" class="ic-play"><path d="M5 3l8 5-8 5z" /></svg>
+  </button>
+</div>
+
+<script>
+  const root = document.querySelector('[data-ticker]');
+  const btn = root?.querySelector<HTMLButtonElement>('[data-ticker-toggle]');
+  btn?.addEventListener('click', () => {
+    const paused = root!.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.querySelector('.sr-only')!.textContent = paused ? 'Play the Now ticker' : 'Pause the Now ticker';
+  });
+</script>
+
+<style>
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    height: 36px;
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+  }
+  .ticker__tag {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 18px 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .ticker__tag:focus-visible, .ticker__toggle:focus-visible { outline-color: var(--paper); outline-offset: -3px; }
+  .ticker__viewport { flex: 1; overflow: hidden; display: flex; align-items: center; }
+  .ticker__track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+  .ticker:hover .ticker__track, .ticker.is-paused .ticker__track { animation-play-state: paused; }
+  ul { display: flex; padding-left: 24px; }
+  li { white-space: nowrap; font-family: var(--mono); font-size: 12px; color: #d9d4c8; padding-right: 20px; }
+  li::after { content: '/'; color: var(--accent); padding-left: 20px; }
+  .ticker__toggle {
+    flex: none;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    border-left: 1px solid #3a3733;
+    color: #d9d4c8;
+  }
+  .ticker__toggle svg { width: 12px; height: 12px; fill: currentColor; }
+  .ic-play { display: none; }
+  .is-paused .ic-play { display: block; }
+  .is-paused .ic-pause { display: none; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (max-width: 760px) {
+    .ticker__tag { padding-left: 16px; padding-right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track { animation: none; }
+    .ticker__toggle { display: none; }
+  }
+</style>

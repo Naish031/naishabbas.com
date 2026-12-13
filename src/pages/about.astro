@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { bio, timeline, education, skills, sideWork, languages } from '../data/profile';
+---
+<Base title="About" description="About Naish Abbas: developer in Islamabad, First Class Honours in Computer Science, Shopify developer at EcomExperts.">
+  <div class="wrap">
+    <section class="page-top" aria-labelledby="about-title">
+      <div class="sec-head">
+        <h1 id="about-title">About</h1>
+        <p>{site.location}</p>
+      </div>
+      <div class="intro">
+        <div class="bio">
+          {bio.map((p) => <p>{p}</p>)}
+          <div class="ctas">
+            <a class="btn btn--accent" href={site.cv} download>Download CV (PDF)</a>
+            <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+          </div>
+        </div>
+        <aside class="label" aria-label="Education">
+          <p class="label__k">Education</p>
+          <p class="label__big">First Class Honours</p>
+          <p>{education.degree.replace(', First Class Honours', '')}</p>
+          <p class="muted">{education.school} · {education.when}</p>
+          <p class="gpa">{education.gpa}</p>
+          <table>
+            <caption>Top modules</caption>
+            <tbody>{education.modules.map(([m, s]) => <tr><th scope="row">{m}</th><td>{s}</td></tr>)}</tbody>
+          </table>
+          <p class="small">{education.mode} {education.project}</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="tl-title">
+      <div class="sec-head"><h2 id="tl-title">Timeline</h2><p>Newest first</p></div>
+      <ol class="tl">
+        {timeline.map((t) => (
+          <li data-reveal>
+            <span class="when">{t.when}</span>
+            <div>
+              <h3>{t.what}</h3>
+              <p class="where">{t.where}</p>
+              <p>{t.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block three" aria-label="Skills, side work and languages">
+      <div data-reveal>
+        <h2 class="mini">Skills</h2>
+        <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <div data-reveal>
+        <h2 class="mini">On the side</h2>
+        <ul class="dash">{sideWork.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div data-reveal>
+        <h2 class="mini">Languages</h2>
+        <dl class="skills">{languages.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <h2 class="mini gap">Away from the screen</h2>
+        <p>Football, the gym and the outdoors. And editing video, which I've done for years.</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-top { padding-top: 56px; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; margin-top: 40px; align-items: start; }
+  .bio p { font-size: clamp(18px, 1.5vw, 21px); max-width: 34em; }
+  .bio p + p { margin-top: 1em; }
+  .bio p:first-child { font-family: var(--display); font-stretch: 80%; font-weight: 600; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .label { background: var(--card); border: 2px solid var(--ink); padding: 20px; }
+  .label__k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .label__big { font-family: var(--display); font-stretch: 72%; font-weight: 800; font-size: 34px; line-height: 1; margin: 8px 0; text-transform: uppercase; border-bottom: 6px solid var(--ink); padding-bottom: 10px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .gpa { margin-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--accent-ink); font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; border-top: 3px solid var(--ink); margin-top: 14px; }
+  caption { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding: 12px 0 6px; caption-side: top; }
+  th, td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { text-align: left; font-weight: 400; }
+  td { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; padding-left: 12px; }
+  .small { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+  .tl li { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .when { font-family: var(--mono); font-size: 12.5px; color: var(--accent-ink); font-weight: 500; padding-top: 6px; }
+  h3 { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: 30px; line-height: 1.05; }
+  .where { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .tl p:last-child { color: var(--muted); max-width: 40em; }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .mini { font-family: var(--display); font-stretch: 72%; font-weight: 700; font-size: 28px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 12px; }
+  .mini.gap { margin-top: 28px; }
+  .skills > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .skills dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .skills dd { font-size: 15px; }
+  .dash li { position: relative; padding: 8px 0 8px 1.3em; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .dash li::before { content: '—'; position: absolute; left: 0; color: var(--accent-ink); }
+
+  @media (max-width: 960px) {
+    .intro { grid-template-columns: 1fr; gap: 36px; }
+    .three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .page-top { padding-top: 32px; }
+    .tl li { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+title: Turning pull requests into short films
+date: 2026-12-06
+summary: Why I explain code changes with 45-second films, and the simple process I use to make them.
+---
+A pull request is a description of a code change. Developers read them. Almost nobody else does, and even developers skim.
+
+So I started turning some of mine into short films.
+
+## Why a film
+
+A good explainer answers three questions in under a minute: what was wrong, what changed, and what it means for you. Text can do that, but people don't read it. A 45-second film with clear captions gets watched, by the developer reviewing it and by the account manager who has to explain it to a client.
+
+## How I make them
+
+Everything is made in code, which suits a developer:
+
+1. **Read the pull request** and write the story in plain words: the problem, the change, the result.
+2. **Write the captions first.** If the captions alone don't explain it, the film won't either.
+3. **Build the scenes in HTML** and animate them with GSAP. HyperFrames renders them to video frame by frame.
+4. **Add a voice or music.** The voices come from AI text-to-speech that runs on my laptop, so nothing leaves the machine.
+5. **Watch it as someone who has never seen the code.** If I need to pause it to understand it, it's too fast.
+
+## What I've made so far
+
+A 44-second film about a change that made our AI tools log every skill they run. A one-minute walkthrough of a blog redesign for our marketers. Longer films and more than 15 short vertical videos that teach each role on the team how to use our AI tools. And the trailer for this site.
+
+The best part: the process is now a reusable prompt and a set of scenes, so the next film starts from a template instead of a blank page.
