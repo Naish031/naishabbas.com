@@ -35,7 +35,7 @@ export function llmsText(siteUrl: string, work: { id: string; title: string; sum
     ...languages.map(([k, v]) => `- ${k}: ${v}`),
     '',
     '## Links',
-    `- CV (PDF): ${url}${site.cv}`,
+    ...(site.cv ? [`- CV (PDF): ${url}${site.cv}`] : []),
     `- LinkedIn: ${site.links.linkedin}`,
     `- GitHub: ${site.links.github}`,
     `- Email: ${site.email}`,

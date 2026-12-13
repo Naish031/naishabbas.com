@@ -4,7 +4,7 @@
 export const bio = [
   "I'm Naish Abbas, a developer in Islamabad, Pakistan. I started in 2023, turning Figma designs into React pages. Today I build Shopify stores for international brands at EcomExperts, mobile screens for an app on the App Store, and the AI workflows that help a team ship.",
   "I didn't start out relying on AI. I learned it step by step, and now I use it every day: agents plan, build and check the work, and people still make the final call. I also turn code changes into short films, because a good explanation is part of good engineering.",
-  "Next, I want to study AI properly. I'm applying for a master's in AI or AI product engineering in Canada or Germany for Fall 2027. Long term, I want to run a business of my own.",
+  "Next, I'm going deeper into AI: how the models work, and how to turn them into products people actually use. Long term, I want to run a business of my own.",
 ];
 
 export const timeline = [
@@ -46,6 +46,6 @@ export const sideWork = [
 ];
 
 export const languages = [
-  ['English', 'IELTS Academic 7.0 overall (CEFR C1), December 2026'],
+  ['English', 'Fluent, professional working language'],
   ['Urdu', 'Native'],
 ];

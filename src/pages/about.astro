@@ -14,7 +14,7 @@ import { bio, timeline, education, skills, sideWork, languages } from '../data/p
         <div class="bio">
           {bio.map((p) => <p>{p}</p>)}
           <div class="ctas">
-            <a class="btn btn--accent" href={site.cv} download>Download CV (PDF)</a>
+            {site.cv && <a class="btn btn--accent" href={site.cv} target="_blank" rel="noopener">View CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>}
             <a class="btn" href={`mailto:${site.email}`}>Email me</a>
           </div>
         </div>

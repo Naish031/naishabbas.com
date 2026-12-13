@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href={site.cv} download>CV</a></li>
+        {site.cv && <li><a href={site.cv} target="_blank" rel="noopener">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>}
         <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
         <li><a href={site.links.github} rel="me">GitHub</a></li>
         <li><a href="/ai/">For AI assistants</a></li>
