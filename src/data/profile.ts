@@ -2,21 +2,21 @@
 // Every fact here is sourced in claims-ledger.md (kept outside this repo).
 
 export const bio = [
-  "I'm Naish Abbas, a developer. I started in 2023, turning Figma designs into React pages. Today I build Shopify stores for international brands at EcomExperts, mobile screens for an app on the App Store, and the AI workflows that help a team ship.",
+  "I'm Naish Abbas, a developer. I started in 2023, turning Figma designs into React pages. Today I build Shopify stores for international brands at EcomExperts, mobile apps (one is live on the App Store), and the AI workflows that help a team ship.",
   "I didn't start out relying on AI. I learned it step by step, and now I use it every day: agents plan, build and check the work, and people still make the final call. I also turn code changes into short films, because a good explanation is part of good engineering.",
   "Next, I'm going deeper into AI: how the models work, and how to turn them into products people actually use. Long term, I want to run a business of my own.",
 ];
 
 // The short version shown on the About page. The longer bio above feeds /llms.txt.
 export const intro = [
-  "I'm Naish Abbas, a developer since 2023. I build Shopify stores for international brands, mobile screens for an App Store app, and the AI workflows that help a team ship.",
+  "I'm Naish Abbas, a developer since 2023. I build Shopify stores for international brands, mobile apps (one is live on the App Store), and the AI workflows that help a team ship.",
   'Agents plan, build and check the work. People still make the final call.',
 ];
 
 // start/end are YYYY-MM and drive the bars on the About page; end: null means "now".
 export const timeline = [
   { when: 'Feb 2026 – now', start: '2026-02', end: null, what: 'Shopify Developer', where: 'EcomExperts', note: 'Theme builds and migrations for international beauty, wellness and food brands. Designed the AI workflow used across the agency’s Base theme.' },
-  { when: 'Jan – May 2026', start: '2026-01', end: '2026-05', what: 'Contract mobile developer', where: 'Mise It, via Veme.ly', note: 'Built the mobile screens of a recipe and meal-planning app, now live on the App Store.' },
+  { when: 'Jan – May 2026', start: '2026-01', end: '2026-05', what: 'Contract mobile developer', where: 'Mise It, via Veme.ly', note: 'Built the front end of a recipe and meal-planning mobile app, now live on the App Store, and worked on its security fixes.' },
   { when: 'Jul 2025 – Feb 2026', start: '2025-07', end: '2026-02', what: 'Software Engineer', where: 'Xgrid', note: 'Built an internal inventory system with senior developers, then led the redesign of the Xpulse web and iOS app in Flutter.' },
   { when: 'Nov 2023 – May 2025', start: '2023-11', end: '2025-05', what: 'Junior Front-End Developer', where: 'Veme.ly, Canada (remote)', note: 'Client work for MDA Space, Flash Cosmetics and KNK Associates: Next.js, Vue and GSAP.' },
   { when: 'May – Sep 2023', start: '2023-05', end: '2023-09', what: 'Front-End Developer Intern', where: 'OBS Technologia', note: 'Turned Figma designs into responsive React layouts with the QA and design teams.' },

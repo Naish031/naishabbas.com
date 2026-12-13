@@ -13,7 +13,7 @@ export const site = {
     'I build Shopify stores, React and React Native apps, and the AI workflows that help a team ship them.',
   email: 'naishabbas01@gmail.com',
   // The CV buttons only appear once this PDF is in public/. It opens in a new tab, never downloads.
-  cv: existsSync(join(process.cwd(), 'public', 'Naish-Abbas-CV-2026.pdf')) ? '/Naish-Abbas-CV-2026.pdf' : null,
+  cv: existsSync(join(process.cwd(), 'public', 'Naish-Abbas-CV.pdf')) ? '/Naish-Abbas-CV.pdf' : null,
   updated: 'Dec 2026',
   links: {
     linkedin: 'https://www.linkedin.com/in/naishabbas/',

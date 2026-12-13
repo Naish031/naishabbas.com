@@ -50,5 +50,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/Naish-Abbas-CV-2026.pdf",
+      "destination": "/Naish-Abbas-CV.pdf",
+      "permanent": true
+    }
   ]
 }
