@@ -14,7 +14,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
         <h1 id="work-title">Work</h1>
         <p>Catalogue · <b>{String(work.length).padStart(2, '0')}</b> featured · <b>{String(archive.length).padStart(2, '0')}</b> more</p>
       </div>
-      <p class="sec-lede">Apps, online stores and the AI systems behind them. Each case study says what the problem was, what I did (my part, clearly), how, and what changed. Numbers are only the ones I can show.</p>
+      <p class="sec-lede">Apps, online stores and the AI systems behind them. Every number here is one I can show.</p>
       <ul class="grid" data-stagger>
         {work.map((entry, i) => <ProjectCard entry={entry} headingLevel="h2" eager={i < 3} priority={i === 0} />)}
       </ul>

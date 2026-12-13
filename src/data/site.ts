@@ -7,11 +7,10 @@ import { join } from 'node:path';
 export const site = {
   name: 'Naish Abbas',
   role: 'Developer',
-  location: 'Islamabad, Pakistan',
-  locationShort: 'Islamabad, PK',
-  title: 'Naish Abbas — Developer, Islamabad',
+  tagline: 'Shopify · React · AI',
+  title: 'Naish Abbas — Shopify, React and AI developer',
   description:
-    'Developer in Islamabad. I build Shopify stores, React and React Native apps, and the AI workflows that help a team ship them.',
+    'I build Shopify stores, React and React Native apps, and the AI workflows that help a team ship them.',
   email: 'naishabbas01@gmail.com',
   // The CV buttons only appear once this PDF is in public/. It opens in a new tab, never downloads.
   cv: existsSync(join(process.cwd(), 'public', 'Naish-Abbas-CV-2026.pdf')) ? '/Naish-Abbas-CV-2026.pdf' : null,

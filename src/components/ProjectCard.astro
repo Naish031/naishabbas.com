@@ -20,7 +20,6 @@ const href = `/work/${entry.id}/`;
   <div class="card__body">
     <H class="card__title"><a href={href}>{d.title}</a></H>
     <p class="card__line">{d.summary}</p>
-    <p class="built"><span>Built with</span>{d.builtWith.join(' · ')}</p>
     <div class="results">
       <table>
         <caption>Results</caption>
@@ -53,7 +52,7 @@ const href = `/work/${entry.id}/`;
   .sku b { color: var(--accent-ink); font-weight: 500; }
   .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; }
   .still {
-    aspect-ratio: 32 / 15;
+    aspect-ratio: 16 / 9;
     background: #141312;
     display: grid;
     place-items: center;
@@ -68,8 +67,6 @@ const href = `/work/${entry.id}/`;
   .card__title a:focus-visible { outline: none; }
   .card:has(.card__title a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
   .card__line { margin-top: 10px; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
-  .built { margin-top: 18px; font-size: 14px; }
-  .built span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
   .results { margin-top: auto; padding-top: 18px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; border-top: 3px solid var(--ink); }
   caption { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); padding-bottom: 6px; caption-side: top; }

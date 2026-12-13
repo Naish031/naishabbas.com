@@ -70,21 +70,6 @@ const countUp = (el: HTMLElement) => {
 };
 onReveal.add((el) => el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp));
 
-// 4. Live clock in Islamabad: <span data-clock>…</span>
-const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
-if (clocks.length) {
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: false });
-  const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: 'numeric', hour12: false });
-  const update = () => {
-    const now = new Date();
-    const h = Number(hourFmt.format(now));
-    const part = h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Late night';
-    clocks.forEach((c) => (c.textContent = `${part} in Islamabad · ${fmt.format(now)} PKT`));
-  };
-  update();
-  setInterval(update, 30_000);
-}
-
 // 5. Rotating phrase with a typing caret: <span data-rotate='["a","b"]'>a</span>
 document.querySelectorAll<HTMLElement>('[data-rotate]').forEach((el) => {
   if (reduce) return;

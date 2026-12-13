@@ -16,6 +16,13 @@ const work = defineCollection({
     dates: z.string(),
     builtWith: z.array(z.string()),
     results: z.array(z.object({ label: z.string(), value: z.string(), hi: z.boolean().optional() })),
+    // Case study top: 3–4 big numbers, then Problem / What I built / Result in one sentence each.
+    // The full write-up (the MDX body) folds away under "Read the full story".
+    numbers: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    numbersNote: z.string().optional(),
+    problem: z.string().optional(),
+    built: z.string().optional(),
+    result: z.string().optional(),
     featured: z.boolean().default(true),
     cover: image().optional(),
     coverAlt: z.string().optional(),
